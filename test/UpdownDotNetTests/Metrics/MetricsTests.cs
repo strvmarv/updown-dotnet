@@ -140,19 +140,19 @@ namespace UpdownDotNetTests.Metrics
         }
 
         [Test]
-        public void MetricsAsync_ThrowsArgumentException_WhenTokenIsNullOrEmpty()
+        public async Task MetricsAsync_ThrowsArgumentException_WhenTokenIsNullOrEmpty()
         {
             // Arrange
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            Assert.ThrowsAsync<ArgumentException>(() => client.MetricsAsync(null!));
-            Assert.ThrowsAsync<ArgumentException>(() => client.MetricsAsync(string.Empty));
-            Assert.ThrowsAsync<ArgumentException>(() => client.MetricsAsync("   "));
+            await Assert.ThrowsAsync<ArgumentException>(() => client.MetricsAsync(null!));
+            await Assert.ThrowsAsync<ArgumentException>(() => client.MetricsAsync(string.Empty));
+            await Assert.ThrowsAsync<ArgumentException>(() => client.MetricsAsync("   "));
         }
 
         [Test]
-        public void MetricsAsync_ThrowsHttpRequestException_WhenNotFound()
+        public async Task MetricsAsync_ThrowsHttpRequestException_WhenNotFound()
         {
             // Arrange
             Server.Given(Request.Create()
@@ -164,7 +164,7 @@ namespace UpdownDotNetTests.Metrics
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.MetricsAsync("nonexistent"));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.MetricsAsync("nonexistent"));
         }
     }
 }

@@ -73,7 +73,7 @@ namespace UpdownDotNetTests.Checks
         }
 
         [Test]
-        public void CheckNotFound_ThrowsUpdownNotFoundException()
+        public async Task CheckNotFound_ThrowsUpdownNotFoundException()
         {
             var mockInput = new Check { Token = "token", Url = "https://i-am-a-test.com" };
 
@@ -85,7 +85,7 @@ namespace UpdownDotNetTests.Checks
 
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.Check(mockInput.Token));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.Check(mockInput.Token));
         }
 
         [Test]
@@ -113,7 +113,7 @@ namespace UpdownDotNetTests.Checks
         }
 
         [Test]
-        public void CheckCreateNotFound_ThrowsUpdownNotFoundException()
+        public async Task CheckCreateNotFound_ThrowsUpdownNotFoundException()
         {
             var mockParameters = new CheckParameters { Url = "https://i-am-a-test.com" };
 
@@ -124,7 +124,7 @@ namespace UpdownDotNetTests.Checks
                     .WithNotFound());
 
             var client = UpdownClientFactory.Create(Server.CreateClient());
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.CheckCreate(mockParameters));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.CheckCreate(mockParameters));
         }
 
         [Test]
@@ -148,7 +148,7 @@ namespace UpdownDotNetTests.Checks
         }
 
         [Test]
-        public void CheckDeleteNotFound_ThrowsUpdownNotFoundException()
+        public async Task CheckDeleteNotFound_ThrowsUpdownNotFoundException()
         {
             var mockInput = new Check { Token = "token", Url = "https://i-am-a-test.com" };
 
@@ -160,7 +160,7 @@ namespace UpdownDotNetTests.Checks
                     .WithNotFound());
 
             var client = UpdownClientFactory.Create(Server.CreateClient());
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.CheckDelete(mockInput.Token));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.CheckDelete(mockInput.Token));
         }
 
         [Test]
@@ -184,7 +184,7 @@ namespace UpdownDotNetTests.Checks
         }
 
         [Test]
-        public void CheckUpdateNotFound_ThrowsUpdownNotFoundException()
+        public async Task CheckUpdateNotFound_ThrowsUpdownNotFoundException()
         {
             var mockParameters = new CheckParameters { Url = "https://i-am-a-test.com" };
 
@@ -197,7 +197,7 @@ namespace UpdownDotNetTests.Checks
 
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.CheckUpdate("token", mockParameters));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.CheckUpdate("token", mockParameters));
         }
     }
 }

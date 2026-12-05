@@ -22,7 +22,7 @@ namespace UpdownDotNetTests.ErrorHandling
         }
 
         [Test]
-        public void RateLimitExceeded_ThrowsUpdownRateLimitException_WithRetryAfter()
+        public async Task RateLimitExceeded_ThrowsUpdownRateLimitException_WithRetryAfter()
         {
             // Arrange
             Server.Given(Request.Create()
@@ -36,13 +36,13 @@ namespace UpdownDotNetTests.ErrorHandling
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            var ex = Assert.ThrowsAsync<UpdownRateLimitException>(() => client.ChecksAsync());
+            var ex = await Assert.ThrowsAsync<UpdownRateLimitException>(() => client.ChecksAsync());
             Assert.That(ex!.RetryAfterSeconds, Is.EqualTo(60));
             _logger.LogInformation($"Rate limit exception: {ex.Message}");
         }
 
         [Test]
-        public void BadRequest_ThrowsUpdownBadRequestException()
+        public async Task BadRequest_ThrowsUpdownBadRequestException()
         {
             // Arrange
             Server.Given(Request.Create()
@@ -56,14 +56,14 @@ namespace UpdownDotNetTests.ErrorHandling
             var parameters = new UpdownDotnet.Models.CheckParameters { Url = "invalid-url" };
 
             // Act & Assert
-            var ex = Assert.ThrowsAsync<UpdownBadRequestException>(() => client.CheckCreateAsync(parameters));
+            var ex = await Assert.ThrowsAsync<UpdownBadRequestException>(() => client.CheckCreateAsync(parameters));
             Assert.That(ex, Is.Not.Null);
             Assert.That(ex!.ResponseContent, Does.Contain("Invalid URL"));
             _logger.LogInformation($"Bad request exception: {ex.Message}");
         }
 
         [Test]
-        public void Unauthorized_ThrowsUpdownUnauthorizedException()
+        public async Task Unauthorized_ThrowsUpdownUnauthorizedException()
         {
             // Arrange
             Server.Given(Request.Create()
@@ -76,14 +76,14 @@ namespace UpdownDotNetTests.ErrorHandling
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            var ex = Assert.ThrowsAsync<UpdownUnauthorizedException>(() => client.ChecksAsync());
+            var ex = await Assert.ThrowsAsync<UpdownUnauthorizedException>(() => client.ChecksAsync());
             Assert.That(ex, Is.Not.Null);
             Assert.That(ex!.ResponseContent, Does.Contain("Invalid API key"));
             _logger.LogInformation($"Unauthorized exception: {ex.Message}");
         }
 
         [Test]
-        public void ServerError_ThrowsUpdownApiException_With500Status()
+        public async Task ServerError_ThrowsUpdownApiException_With500Status()
         {
             // Arrange
             Server.Given(Request.Create()
@@ -96,7 +96,7 @@ namespace UpdownDotNetTests.ErrorHandling
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            var ex = Assert.ThrowsAsync<UpdownApiException>(() => client.ChecksAsync());
+            var ex = await Assert.ThrowsAsync<UpdownApiException>(() => client.ChecksAsync());
             Assert.That(ex, Is.Not.Null);
             Assert.That(ex!.StatusCode, Is.EqualTo(HttpStatusCode.InternalServerError));
             _logger.LogInformation($"Server error exception: {ex.Message}");
@@ -121,7 +121,7 @@ namespace UpdownDotNetTests.ErrorHandling
 
             // Act & Assert
             // TaskCanceledException is derived from OperationCanceledException
-            Assert.ThrowsAsync<TaskCanceledException>(() => client.ChecksAsync(cts.Token));
+            await Assert.ThrowsAsync<TaskCanceledException>(() => client.ChecksAsync(cts.Token));
         }
 
         [Test]
@@ -175,7 +175,7 @@ namespace UpdownDotNetTests.ErrorHandling
         }
 
         [Test]
-        public void ServiceUnavailable_ThrowsUpdownApiException_With503Status()
+        public async Task ServiceUnavailable_ThrowsUpdownApiException_With503Status()
         {
             // Arrange
             Server.Given(Request.Create()
@@ -188,14 +188,14 @@ namespace UpdownDotNetTests.ErrorHandling
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            var ex = Assert.ThrowsAsync<UpdownApiException>(() => client.ChecksAsync());
+            var ex = await Assert.ThrowsAsync<UpdownApiException>(() => client.ChecksAsync());
             Assert.That(ex, Is.Not.Null);
             Assert.That(ex!.StatusCode, Is.EqualTo(HttpStatusCode.ServiceUnavailable));
             _logger.LogInformation($"Service unavailable exception: {ex.Message}");
         }
 
         [Test]
-        public void EmptyResponseBody_HandlesGracefully()
+        public async Task EmptyResponseBody_HandlesGracefully()
         {
             // Arrange
             Server.Given(Request.Create()
@@ -208,7 +208,7 @@ namespace UpdownDotNetTests.ErrorHandling
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            var ex = Assert.ThrowsAsync<UpdownNotFoundException>(() => client.CheckAsync("nonexistent"));
+            var ex = await Assert.ThrowsAsync<UpdownNotFoundException>(() => client.CheckAsync("nonexistent"));
             Assert.That(ex, Is.Not.Null);
             _logger.LogInformation("Empty response body handled correctly");
         }

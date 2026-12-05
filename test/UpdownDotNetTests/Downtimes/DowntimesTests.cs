@@ -95,19 +95,19 @@ namespace UpdownDotNetTests.Downtimes
         }
 
         [Test]
-        public void DowntimesAsync_ThrowsArgumentException_WhenTokenIsNullOrEmpty()
+        public async Task DowntimesAsync_ThrowsArgumentException_WhenTokenIsNullOrEmpty()
         {
             // Arrange
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            Assert.ThrowsAsync<ArgumentException>(() => client.DowntimesAsync(null!));
-            Assert.ThrowsAsync<ArgumentException>(() => client.DowntimesAsync(string.Empty));
-            Assert.ThrowsAsync<ArgumentException>(() => client.DowntimesAsync("   "));
+            await Assert.ThrowsAsync<ArgumentException>(() => client.DowntimesAsync(null!));
+            await Assert.ThrowsAsync<ArgumentException>(() => client.DowntimesAsync(string.Empty));
+            await Assert.ThrowsAsync<ArgumentException>(() => client.DowntimesAsync("   "));
         }
 
         [Test]
-        public void DowntimesAsync_ThrowsHttpRequestException_WhenNotFound()
+        public async Task DowntimesAsync_ThrowsHttpRequestException_WhenNotFound()
         {
             // Arrange
             Server.Given(Request.Create()
@@ -119,7 +119,7 @@ namespace UpdownDotNetTests.Downtimes
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
             // Act & Assert
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.DowntimesAsync("nonexistent"));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.DowntimesAsync("nonexistent"));
         }
     }
 }

@@ -75,7 +75,7 @@ namespace UpdownDotNetTests.StatusPages
         }
 
         [Test]
-        public void StatusPageCreateNotFound()
+        public async Task StatusPageCreateNotFound()
         {
             var mockParameters = new StatusPageParameters { Name = "Test" };
 
@@ -86,7 +86,7 @@ namespace UpdownDotNetTests.StatusPages
                     .WithNotFound());
 
             var client = UpdownClientFactory.Create(Server.CreateClient());
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.StatusPageCreate(mockParameters));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.StatusPageCreate(mockParameters));
         }
 
         [Test]
@@ -110,7 +110,7 @@ namespace UpdownDotNetTests.StatusPages
         }
 
         [Test]
-        public void StatusPageDeleteNotFound()
+        public async Task StatusPageDeleteNotFound()
         {
             var mockInput = new StatusPage { Token = "token", Url = "https://i-am-a-test.com" };
 
@@ -122,7 +122,7 @@ namespace UpdownDotNetTests.StatusPages
                     .WithNotFound());
 
             var client = UpdownClientFactory.Create(Server.CreateClient());
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.StatusPageDelete(mockInput.Token!));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.StatusPageDelete(mockInput.Token!));
         }
 
         [Test]
@@ -146,7 +146,7 @@ namespace UpdownDotNetTests.StatusPages
         }
 
         [Test]
-        public void StatusPageUpdateNotFound()
+        public async Task StatusPageUpdateNotFound()
         {
             var mockParameters = new StatusPageParameters { Description = "Test" };
 
@@ -159,7 +159,7 @@ namespace UpdownDotNetTests.StatusPages
 
             var client = UpdownClientFactory.Create(Server.CreateClient());
 
-            Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.StatusPageUpdate("token", mockParameters));
+            await Assert.ThrowsAsync<UpdownDotnet.Exceptions.UpdownNotFoundException>(() => client.StatusPageUpdate("token", mockParameters));
         }
     }
 }

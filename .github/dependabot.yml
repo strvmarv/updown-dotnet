@@ -32,3 +32,17 @@ updates:
       nuget-test:
         patterns:
           - "*"
+
+  # GitHub Actions: keeps the SHA-pinned release-please-action (and the other
+  # actions) current. `ci` is non-releasing.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

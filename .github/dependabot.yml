@@ -1,11 +1,23 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
+# Dependabot commit titles follow Conventional Commits so release-please can
+# read them. `include: scope` appends "(deps)", giving e.g.
+# "fix(deps): Bump System.Text.Json from 10.0.11 to 10.0.16".
+#
+# - src/  ships in the NuGet package  -> `fix`   (triggers a patch release)
+# - test/ is test-only dependencies   -> `chore` (does not trigger a release)
 version: 2
 updates:
-  - package-ecosystem: "nuget" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "nuget"
+    directory: "/src"
     schedule:
       interval: monthly
+    commit-message:
+      prefix: "fix"
+      include: "scope"
+
+  - package-ecosystem: "nuget"
+    directory: "/test/UpdownDotNetTests"
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore"
+      include: "scope"

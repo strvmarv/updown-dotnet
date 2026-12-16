@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.4](https://github.com/strvmarv/updown-dotnet/compare/UpdownDotnet-v2.2.3...UpdownDotnet-v2.2.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update System.Text.Json to 10.0.16 ([e5e09bb](https://github.com/strvmarv/updown-dotnet/commit/e5e09bb6fcb3b2892b4639a8c8fc0f93049f8efb))
+* **deps:** update System.Text.Json to 10.0.16 ([6b78b05](https://github.com/strvmarv/updown-dotnet/commit/6b78b05f9fb43b964023841a93e9c692be21f65c))
+
 ## [2.2.3](https://github.com/strvmarv/updown-dotnet/compare/UpdownDotnet-v2.2.2...UpdownDotnet-v2.2.3) (2026-11-18)
 
 

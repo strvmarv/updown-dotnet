@@ -1,11 +1,34 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
+# Dependabot commit titles follow Conventional Commits so release-please can
+# read them. `include: scope` appends "(deps)", giving e.g.
+# "fix(deps): Bump the nuget-src group with 2 updates".
+#
+# - src/  ships in the NuGet package  -> `fix`   (triggers a patch release)
+# - test/ is test-only dependencies   -> `chore` (does not trigger a release)
+#
+# Version updates run weekly, grouped into one PR per directory. Security
+# updates are separate: they ignore this schedule and open PRs immediately.
 version: 2
 updates:
-  - package-ecosystem: "nuget" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "nuget"
+    directory: "/src"
     schedule:
-      interval: monthly
+      interval: weekly
+    commit-message:
+      prefix: "fix"
+      include: "scope"
+    groups:
+      nuget-src:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "nuget"
+    directory: "/test/UpdownDotNetTests"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      nuget-test:
+        patterns:
+          - "*"

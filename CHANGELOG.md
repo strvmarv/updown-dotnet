@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.5](https://github.com/strvmarv/updown-dotnet/compare/UpdownDotnet-v2.2.4...UpdownDotnet-v2.2.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* Bump the nuget-src group with 1 update ([0f97b3e](https://github.com/strvmarv/updown-dotnet/commit/0f97b3e13c191d3b0aa6eade74339bf2f72c00eb))
+* Bump the nuget-src group with 1 update ([1b17a8c](https://github.com/strvmarv/updown-dotnet/commit/1b17a8cb6096232b161157fb8fb373fd73db981e))
+
 ## [2.2.4](https://github.com/strvmarv/updown-dotnet/compare/UpdownDotnet-v2.2.3...UpdownDotnet-v2.2.4) (2026-12-16)
 
 

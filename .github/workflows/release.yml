@@ -20,7 +20,7 @@ jobs:
     steps:
       # Pinned to a commit SHA because this step receives the release PAT.
       # Dependabot (github-actions ecosystem) proposes SHA bumps.
-      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
         with:
           # PAT (not GITHUB_TOKEN) so the release PR it opens triggers CI
@@ -39,8 +39,8 @@ jobs:
       contents: read
       id-token: write # OIDC token for NuGet trusted publishing
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             8.0.x

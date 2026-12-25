@@ -1,5 +1,6 @@
-# release-please reads squash-merge commit subjects, taken from the PR title, so
-# a title that is not a Conventional Commit is left out of the version and changelog.
+# release-please reads commit subjects on main. A squash merge uses the PR title
+# (for a single-commit PR, only if the squash title setting is "Pull request
+# title"); a merge commit keeps the branch's own commit subjects.
 name: PR title
 
 on:

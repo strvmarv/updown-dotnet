@@ -98,7 +98,10 @@ jobs:
       contents: read
       id-token: write # OIDC token for NuGet trusted publishing
     steps:
+      # Build exactly what was tagged; a later push may be the run that created the release.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name || github.sha }}
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |

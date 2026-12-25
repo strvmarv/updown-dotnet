@@ -35,6 +35,7 @@ jobs:
       # Runs on every push: main's ruleset requires the branch to be up to date,
       # and release-please can leave the PR untouched after a non-releasing commit.
       # The PAT makes the updated branch run CI. --auto waits for required checks.
+      # --head matches the branch name only, so fork PRs must be filtered out.
       - name: Keep the release PR current and auto-merging
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
@@ -42,7 +43,8 @@ jobs:
         run: |
           number=$(gh pr list --state open --base main \
             --head release-please--branches--main--components--UpdownDotnet \
-            --json number --jq '.[0].number // empty')
+            --limit 100 --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository == false)) | .[0].number // empty')
           [ -z "$number" ] && exit 0
           gh pr update-branch "$number"
           gh pr merge "$number" --auto --squash

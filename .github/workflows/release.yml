@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      release-as:
+        description: Force the next release to this version (x.y.z). Leave empty to republish.
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -49,11 +54,45 @@ jobs:
           gh pr update-branch "$number"
           gh pr merge "$number" --auto --squash
 
+  # An empty commit with a Release-As footer; its push opens the release PR at that
+  # version. It goes straight to main, using the PAT owner's ruleset bypass.
+  force:
+    if: github.event_name == 'workflow_dispatch' && inputs.release-as != ''
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+      - name: Push the forced version
+        env:
+          RELEASE_AS: ${{ inputs.release-as }}
+        run: |
+          if ! [[ $RELEASE_AS =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::release-as must be x.y.z"; exit 1
+          fi
+          current=$(jq -r '."."' .release-please-manifest.json)
+          highest=$(printf '%s\n' "$current" "$RELEASE_AS" | sort -V | tail -n 1)
+          if [ "$RELEASE_AS" = "$current" ] || [ "$highest" != "$RELEASE_AS" ]; then
+            echo "::error::release-as must be above the current version $current"; exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/UpdownDotnet-v$RELEASE_AS" > /dev/null; then
+            echo "::error::that version is already tagged"; exit 1
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --allow-empty -m "chore: release $RELEASE_AS" -m "Release-As: $RELEASE_AS"
+          git push origin HEAD:main
+
   publish:
     needs: release-please
     if: |
       !cancelled() &&
-      (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch')
+      (needs.release-please.outputs.release_created == 'true' ||
+      (github.event_name == 'workflow_dispatch' && inputs.release-as == ''))
     runs-on: ubuntu-22.04
     permissions:
       contents: read

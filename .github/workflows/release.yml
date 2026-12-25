@@ -13,6 +13,9 @@ jobs:
   release-please:
     runs-on: ubuntu-22.04
     if: github.event_name == 'push'
+    concurrency:
+      group: release-please
+      cancel-in-progress: false
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
@@ -28,6 +31,21 @@ jobs:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      # Runs on every push: main's ruleset requires the branch to be up to date,
+      # and release-please can leave the PR untouched after a non-releasing commit.
+      # The PAT makes the updated branch run CI. --auto waits for required checks.
+      - name: Keep the release PR current and auto-merging
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          number=$(gh pr list --state open --base main \
+            --head release-please--branches--main--components--UpdownDotnet \
+            --json number --jq '.[0].number // empty')
+          [ -z "$number" ] && exit 0
+          gh pr update-branch "$number"
+          gh pr merge "$number" --auto --squash
 
   publish:
     needs: release-please

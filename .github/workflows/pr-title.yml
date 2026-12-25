@@ -1,0 +1,28 @@
+# release-please reads commit subjects on main. A squash merge uses the PR title
+# (for a single-commit PR, only if the squash title setting is "Pull request
+# title"); a merge commit keeps the branch's own commit subjects.
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check the pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # type(scope)!: subject. A fixed type list, so a typo like `fxi:` is caught.
+          pattern='^(feat|fix|perf|refactor|revert|docs|test|build|ci|chore|style)(\([^()]+\))?!?: [^ ].*$'
+
+          if [[ $PR_TITLE =~ $pattern ]]; then
+            exit 0
+          fi
+          echo "::error::The title must look like 'type(scope)!: subject', for example 'fix(deps): bump x'."
+          exit 1
